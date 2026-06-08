@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Yadav — Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111;
+    --ink-2: #444444;
+    --ink-3: #888888;
+    --paper: #F9F7F4;
+    --paper-2: #EFEDE9;
+    --paper-3: #E5E2DC;
+    --accent: #C8572A;
+    --accent-light: #F2E8E3;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(249, 247, 244, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--paper-3);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-logo span { color: var(--accent); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--paper) !important;
+    background: var(--ink);
+    padding: 7px 18px;
+    border-radius: 99px;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(52px, 6vw, 80px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-size: 16px;
+    color: var(--ink-2);
+    max-width: 420px;
+    line-height: 1.65;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-tagline strong { font-weight: 500; color: var(--ink); }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2.5rem;
+  }
+
+  .pill {
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--paper-2);
+    color: var(--ink-2);
+    border: 1px solid var(--paper-3);
+  }
+
+  .pill.accent { background: var(--accent-light); color: var(--accent); border-color: #e8c4b8; }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 11px 22px;
+    border-radius: 99px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,87,42,0.2); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--paper-3);
+  }
+
+  .btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    min-height: calc(100vh - 60px);
+  }
+
+  .hero-bg-shape {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, var(--paper-2) 0%, #E8E4DC 100%);
+    z-index: 0;
+  }
+
+  /* Decorative grid lines */
+  .hero-bg-shape::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-right-inner {
+    position: relative;
+    z-index: 1;
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: 100%;
+    justify-content: center;
+  }
+
+  /* Top row: 2 stat cards side by side */
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .stat-card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    border: 1px solid var(--paper-3);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 5px;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  /* Wide accent card */
+  .stat-card-wide {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    border: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .stat-card-wide:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+
+  .stat-card-wide .stat-num { color: white; font-size: 40px; margin: 0; flex-shrink: 0; }
+  .stat-card-wide .stat-num span { color: var(--accent); }
+  .stat-card-wide .stat-label { color: rgba(255,255,255,0.55); font-size: 13px; line-height: 1.5; }
+  .stat-card-wide-divider { width: 1px; height: 44px; background: rgba(255,255,255,0.12); flex-shrink: 0; }
+
+  /* PM process strip */
+  .process-strip {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--paper-3);
+  }
+
+  .process-strip-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 1rem;
+  }
+
+  .process-steps {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .process-step {
+    flex: 1;
+    text-align: center;
+  }
+
+  .process-step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--paper-2);
+    border: 1.5px solid var(--paper-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin: 0 auto 6px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .process-step:hover .process-step-icon { background: var(--accent-light); border-color: #e8c4b8; }
+
+  .process-step-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .process-arrow {
+    color: var(--paper-3);
+    font-size: 16px;
+    flex-shrink: 0;
+    padding: 0 2px;
+    margin-bottom: 22px;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* DIVIDER */
+  .divider-line {
+    width: 100%;
+    height: 1px;
+    background: var(--paper-3);
+  }
+
+  /* FEATURED PROJECT — SQUAREYARDS */
+  .featured-wrap {
+    background: var(--ink);
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 2rem;
+    min-height: 480px;
+    transition: transform 0.3s;
+  }
+
+  .featured-wrap:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.15); }
+
+  .featured-content {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .featured-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200,87,42,0.15);
+    padding: 5px 12px;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+
+  .featured-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .featured-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1.1;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .featured-title em { font-style: italic; color: var(--accent); }
+
+  .featured-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .featured-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .meta-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .featured-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 99px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .link-btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .link-btn-primary:hover { background: #b34a22; transform: translateY(-1px); }
+
+  .link-btn-ghost {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .link-btn-ghost:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+
+  .featured-preview {
+    background: var(--paper-2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .iframe-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .iframe-container iframe {
+    width: 160%;
+    height: 160%;
+    border: none;
+    transform: scale(0.625);
+    transform-origin: top left;
+    pointer-events: none;
+    border-radius: 0;
+  }
+
+  .iframe-overlay {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  /* PROJECT GRID */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--paper);
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.09);
+    border-color: var(--paper-3);
+  }
+
+  .project-preview {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+
+  .project-preview iframe {
+    width: 160%;
+    height: 160%;
+    border: none;
+    transform: scale(0.625);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
+  .project-preview-static {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 52px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .pc-1 { background: linear-gradient(135deg, #FFF3EE 0%, #FFE4D6 100%); }
+  .pc-2 { background: linear-gradient(135deg, #EEF5FF 0%, #D6E8FF 100%); }
+  .pc-3 { background: linear-gradient(135deg, #F0FFF4 0%, #D6FFE8 100%); }
+  .pc-4 { background: linear-gradient(135deg, #FFF8EE 0%, #FFE9C2 100%); }
+
+  .project-body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-type {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+    flex: 1;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tag {
+    font-size: 11.5px;
+    padding: 4px 11px;
+    border-radius: 99px;
+    background: var(--paper-2);
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .proj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 7px 15px;
+    border-radius: 99px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .proj-link-dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .proj-link-dark:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .proj-link-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--paper-3);
+  }
+
+  .proj-link-outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+  /* ABOUT SECTION */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 15.5px;
+    color: var(--ink-2);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .about-text strong { font-weight: 500; color: var(--ink); }
+
+  .about-text p + p { margin-top: 1rem; }
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .skill-group { }
+
+  .skill-group-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.6rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 13px;
+    border-radius: 99px;
+    background: var(--paper-2);
+    color: var(--ink-2);
+    border: 1px solid var(--paper-3);
+  }
+
+  /* PUBLICATION */
+  .pub-card {
+    background: var(--paper-2);
+    border-radius: var(--radius);
+    padding: 2rem;
+    border: 1px solid var(--paper-3);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .pub-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .pub-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .pub-desc {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .contact-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    color: white;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-title em { font-style: italic; color: var(--accent); }
+
+  .contact-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.15);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-link-text { flex: 1; }
+  .contact-link-label { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .contact-link-value { font-size: 14px; color: rgba(255,255,255,0.85); font-weight: 500; }
+  .contact-link-arrow { color: rgba(255,255,255,0.3); font-size: 16px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger delays */
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* HERO ENTER */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: slideUp 0.7s ease 0.1s both; }
+  .hero-name { animation: slideUp 0.7s ease 0.2s both; }
+  .hero-tagline { animation: slideUp 0.7s ease 0.35s both; }
+  .hero-pills { animation: slideUp 0.7s ease 0.45s both; }
+  .hero-actions { animation: slideUp 0.7s ease 0.55s both; }
+  .hero-stats-grid { animation: slideUp 0.8s ease 0.3s both; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 2rem 2rem; }
+    .hero-right { min-height: auto; }
+    .hero-right-inner { padding: 2rem 1.5rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stat-card-wide { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+    .stat-card-wide-divider { width: 40px; height: 1px; }
+    .featured-wrap { grid-template-columns: 1fr; }
+    .featured-preview { height: 300px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-section { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Rahul <span>Yadav</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="mailto:ryadv.academic@gmail.com" class="nav-cta">Get in touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Product Manager · Mumbai, India</div>
+    <h1 class="hero-name">Rahul<br><em>Yadav</em></h1>
+    <p class="hero-tagline">
+      CS undergrad building <strong>AI-powered products</strong> from 0 to 1 — with the PM rigour to validate before shipping, measure what matters, and work across product, engineering, and business.
+    </p>
+    <div class="hero-pills">
+      <span class="pill accent">IEEE First Author</span>
+      <span class="pill">SGPI 8.83 / 10</span>
+      <span class="pill">Co-founded 2 ventures</span>
+      <span class="pill">5 case studies</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        View my work
+      </a>
+      <a href="https://www.linkedin.com/in/rahul-yadav-cs" target="_blank" class="btn btn-secondary">LinkedIn</a>
+      <a href="https://github.com/iseerahul" target="_blank" class="btn btn-secondary">GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-right-inner">
+
+      <!-- Wide dark card: revenue highlight -->
+      <div class="stat-card-wide">
+        <div>
+          <div class="stat-num">₹3<span>L</span></div>
+        </div>
+        <div class="stat-card-wide-divider"></div>
+        <div class="stat-label">Revenue pipeline closed within the <strong style="color:rgba(255,255,255,0.85);font-weight:500;">first month</strong> of founding OBC House from 0</div>
+      </div>
+
+      <!-- 2x2 stat cards -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">33<span>%</span></div>
+          <div class="stat-label">Community growth via A/B tested content formats</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">168<span>%</span></div>
+          <div class="stat-label">Reported NLP gains debunked in IEEE paper</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5</div>
+          <div class="stat-label">User interviews conducted before writing a line of code</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">8.83</div>
+          <div class="stat-label">SGPI — University of Mumbai, CS Engineering</div>
+        </div>
+      </div>
+
+      <!-- PM process strip -->
+      <div class="process-strip">
+        <div class="process-strip-label">How I approach every product</div>
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-step-icon">🔍</div>
+            <div class="process-step-name">Research</div>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="process-step-icon">🎯</div>
+            <div class="process-step-name">Define</div>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="process-step-icon">📊</div>
+            <div class="process-step-name">Prioritise</div>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="process-step-icon">🛠</div>
+            <div class="process-step-name">Build</div>
+          </div>
+          <div class="process-arrow">→</div>
+          <div class="process-step">
+            <div class="process-step-icon">📈</div>
+            <div class="process-step-name">Measure</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Selected work</span>
+      <h2 class="section-title">Case <em>Studies</em></h2>
+    </div>
+
+    <!-- FEATURED: SQUAREYARDS -->
+    <div class="featured-wrap fade-up">
+      <div class="featured-content">
+        <div>
+          <div class="featured-tag">Featured · Unsolicited PRD</div>
+          <h3 class="featured-title">Square Yards —<br><em>Lead Intelligence Layer</em></h3>
+          <p class="featured-desc">
+            8M+ monthly property seekers. AI chatbots generating thousands of conversations. Zero prioritisation layer for sales agents. I built the PRD and prototype for an internal lead scoring dashboard that routes high-intent buyers to the right agent automatically.
+          </p>
+          <div class="featured-meta">
+            <span class="meta-tag">PRD</span>
+            <span class="meta-tag">Product Testing & QA</span>
+            <span class="meta-tag">RICE Prioritisation</span>
+            <span class="meta-tag">AI Automation</span>
+            <span class="meta-tag">Internal Tooling</span>
+          </div>
+        </div>
+        <div class="featured-links">
+          <a href="https://squareyards-lead-intelligence.lovable.app" target="_blank" class="link-btn link-btn-primary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Live Prototype
+          </a>
+          <a href="https://www.notion.so/Product-Requirements-Document-Square-Yards-37821bb74fa880db8870c290b512057d" target="_blank" class="link-btn link-btn-ghost">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Full PRD
+          </a>
+        </div>
+      </div>
+      <div class="featured-preview">
+        <div class="iframe-container">
+          <iframe src="https://squareyards-lead-intelligence.lovable.app" loading="lazy" title="Square Yards Lead Intelligence Prototype" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+        <a href="https://squareyards-lead-intelligence.lovable.app" target="_blank" class="iframe-overlay" aria-label="Open Square Yards prototype"></a>
+      </div>
+    </div>
+
+    <!-- PROJECTS GRID -->
+    <div class="projects-grid">
+
+      <!-- GULLAK -->
+      <div class="project-card fade-up delay-1">
+        <div class="project-preview">
+          <iframe src="https://gullak-smart-rules.lovable.app" loading="lazy" title="Gullak prototype" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Fintech · Product Design</div>
+          <div class="project-name">Gullak — Smart Rules</div>
+          <p class="project-desc">PRD + interactive prototype for an automated savings rules engine. Designed around user research on why savings goals fail and how automation changes behaviour.</p>
+          <div class="project-tags">
+            <span class="project-tag">PRD</span>
+            <span class="project-tag">Prototype</span>
+            <span class="project-tag">Fintech</span>
+            <span class="project-tag">User Research</span>
+          </div>
+          <div class="project-links">
+            <a href="https://gullak-smart-rules.lovable.app" target="_blank" class="proj-link proj-link-dark">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Prototype
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIVOTEMONEY -->
+      <div class="project-card fade-up delay-2">
+        <div class="project-preview pc-2">
+          <iframe src="https://pivote-money.lovable.app" loading="lazy" title="PivotMoney prototype" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Fintech · NRI Investing</div>
+          <div class="project-name">PivotMoney — NRI Readiness Score</div>
+          <p class="project-desc">Full PRD and vibe-coded prototype for an NRI investment readiness onboarding flow. Built an 'NRI Readiness Score' to reduce drop-off at the most friction-heavy step of account setup.</p>
+          <div class="project-tags">
+            <span class="project-tag">PRD</span>
+            <span class="project-tag">Prototype</span>
+            <span class="project-tag">Onboarding</span>
+            <span class="project-tag">JTBD</span>
+          </div>
+          <div class="project-links">
+            <a href="https://pivote-money.lovable.app" target="_blank" class="proj-link proj-link-dark">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Prototype
+            </a>
+            <a href="https://www.notion.so/PivotMoney-PRD-37621bb74fa880fd9e4efee54acf6e7f" target="_blank" class="proj-link proj-link-outline">PRD</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRYA -->
+      <div class="project-card fade-up delay-3">
+        <div class="project-preview pc-3">
+          <iframe src="https://traya-product-teardown.vercel.app/" loading="lazy" title="Trya teardown" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+        <div class="project-body">
+          <div class="project-type">DTC Health · Product Teardown</div>
+          <div class="project-name">Trya — Product Teardown</div>
+          <p class="project-desc">Deep product teardown of Traya's hair care platform — analysing onboarding, personalisation, retention mechanics, and monetisation with structured PM frameworks.</p>
+          <div class="project-tags">
+            <span class="project-tag">Teardown</span>
+            <span class="project-tag">DTC</span>
+            <span class="project-tag">Retention</span>
+            <span class="project-tag">Growth</span>
+          </div>
+          <div class="project-links">
+            <a href="https://traya-product-teardown.vercel.app/" target="_blank" class="proj-link proj-link-dark">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              View Teardown
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TROOPOD -->
+      <div class="project-card fade-up delay-4">
+        <div class="project-preview pc-4">
+          <iframe src="https://troopod-teardown.vercel.app/" loading="lazy" title="Troopod teardown" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Social Audio · Product Teardown</div>
+          <div class="project-name">Troopod — Product Teardown</div>
+          <p class="project-desc">Structured product teardown of Troopod's social audio platform — covering user flows, feature prioritisation gaps, competitive positioning, and a recommendation roadmap.</p>
+          <div class="project-tags">
+            <span class="project-tag">Teardown</span>
+            <span class="project-tag">Social Audio</span>
+            <span class="project-tag">Roadmap</span>
+            <span class="project-tag">Competitive</span>
+          </div>
+          <div class="project-links">
+            <a href="https://troopod-teardown.vercel.app/" target="_blank" class="proj-link proj-link-dark">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              View Teardown
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-inner" style="padding-top:0; padding-bottom:0;"><div class="divider-line"></div></div>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-label">Publication</span>
+      <h2 class="section-title">IEEE <em>Research</em></h2>
+    </div>
+    <div class="pub-card fade-up">
+      <div class="pub-icon">📄</div>
+      <div>
+        <div class="pub-label">First Author · IEEE ICNTE 2026</div>
+        <div class="pub-title">Scaling Artifacts in Language Embedding Post-Processing</div>
+        <div class="pub-desc">
+          Identified a critical flaw in NLP evaluation methodology — apparent performance gains driven by vector norm scaling, not genuine geometric improvement. Designed the Context Isolation Framework (CIF), proving that up to 168% of reported gains vanish under L2-normalised evaluation across 3 real-world datasets. Directly relevant to any AI product team building on LLM or embedding pipelines.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-inner" style="padding-top:0; padding-bottom:0;"><div class="divider-line"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <span class="section-label">About</span>
+      <h2 class="section-title">The <em>person</em><br>behind the work</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p>
+          I'm a <strong>CS undergraduate at the University of Mumbai</strong> (SGPI 8.83/10) who builds product from first principles — user research first, code second, metrics always.
+        </p>
+        <p>
+          I co-founded <strong>OBC House</strong>, a boutique author marketing agency, as Founding Product Manager — building the service architecture, acquisition pipeline, and campaign workflows from scratch. Before that, I co-founded <strong>Om's Book Club</strong>, growing it from 1.5k to 2k+ members through structured experimentation.
+        </p>
+        <p>
+          I've built two end-to-end AI products — an AutoML analytics platform and a RAG-based research assistant — applying full PM methodology: user personas, RICE scoring, UAT, and post-launch iteration. And I first-authored a peer-reviewed IEEE paper on a critical flaw in LLM evaluation that affects AI product teams globally.
+        </p>
+        <p>
+          I'm looking for a <strong>PM internship</strong> where I can work across product, engineering, and business to ship something that matters.
+        </p>
+        <div style="margin-top: 1.5rem;">
+          <a href="https://drive.google.com/drive/u/0/folders/1TZC72VPDW6KehKvY49MnQeKP6U0v2mVm" target="_blank" class="btn btn-primary" style="display:inline-flex;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Resume
+          </a>
+        </div>
+      </div>
+      <div class="skills-grid fade-up delay-2">
+        <div class="skill-group">
+          <div class="skill-group-label">Product</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Roadmapping</span>
+            <span class="skill-tag">PRD Writing</span>
+            <span class="skill-tag">RICE / MoSCoW</span>
+            <span class="skill-tag">A/B Testing</span>
+            <span class="skill-tag">Product Testing & QA</span>
+            <span class="skill-tag">Bug Tracking</span>
+            <span class="skill-tag">KPI & North Star Metrics</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">AI / ML</div>
+          <div class="skill-tags">
+            <span class="skill-tag">LLM API Integration</span>
+            <span class="skill-tag">Prompt Testing</span>
+            <span class="skill-tag">AI Workflow Validation</span>
+            <span class="skill-tag">LLM Evaluation</span>
+            <span class="skill-tag">RAG Systems</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Notion</span>
+            <span class="skill-tag">Jira</span>
+            <span class="skill-tag">Mixpanel</span>
+            <span class="skill-tag">Google Analytics</span>
+            <span class="skill-tag">n8n</span>
+            <span class="skill-tag">Make / Zapier</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-inner" style="padding-top:0; padding-bottom:0;"><div class="divider-line"></div></div>
+
+<!-- CONTACT -->
+<section>
+  <div class="section-inner">
+    <div class="contact-section fade-up">
+      <div>
+        <h2 class="contact-title">Let's build<br>something <em>real.</em></h2>
+        <p class="contact-sub">Open to PM internship opportunities. Based in Mumbai, available immediately.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:ryadv.academic@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">ryadv.academic@gmail.com</div>
+          </div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <a href="https://www.linkedin.com/in/rahul-yadav-cs" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/rahul-yadav-cs</div>
+          </div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/iseerahul" target="_blank" class="contact-link">
+          <div class="contact-link-icon">⌥</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/iseerahul</div>
+          </div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <a href="tel:+919137288468" class="contact-link">
+          <div class="contact-link-icon">☎</div>
+          <div class="contact-link-text">
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-value">+91 91372 88468</div>
+          </div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Rahul Yadav · Built with intent, not a template.</p>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 10 ? '0 1px 24px rgba(0,0,0,0.06)' : 'none';
+  });
+</script>
+</body>
+</html>
